@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+header { background: #333; color: white; padding: 10px; }
+header a { color: #f8f8f8; text-decoration: none; }
+main { padding: 20px; }
+article { border-bottom: 1px solid #ddd; padding: 10px 0; }
+.pagination { margin-top: 10px; }

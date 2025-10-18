@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Blog de Noticias{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <h1><a href="{% url 'blog:post_list' %}">Blog de Noticias</a></h1>
+    <nav>
+        {% if user.is_authenticated %}
+            Hola, {{ user.username }} | <a href="{% url 'blog:post_create' %}">Crear</a> | <a href="{% url 'logout' %}">Cerrar sesión</a>
+        {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a> | <a href="{% url 'blog:signup' %}">Registrarse</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>Proyecto de ejemplo - Blog de Noticias</p>
+</footer>
+</body>
+</html>
