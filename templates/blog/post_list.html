@@ -7,9 +7,15 @@
 <h2>Últimas noticias</h2>
 {% for post in posts %}
     <article>
+        {% if post.thumbnail_small %}
+            <a href="{% url 'blog:post_detail' post.pk %}"><img src="{{ post.thumbnail_small.url }}" alt="{{ post.title }}" style="width:100px; height:auto; float:left; margin-right:10px;"></a>
+        {% else %}
+            <a href="{% url 'blog:post_detail' post.pk %}"><img src="{% static 'images/placeholder.svg' %}" alt="Sin imagen" style="width:100px; height:auto; float:left; margin-right:10px;"></a>
+        {% endif %}
         <h3><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h3>
         <p><em>{{ post.subtitle }}</em></p>
         <p>Por {{ post.author }} - {{ post.created }}</p>
+        <div style="clear:both;"></div>
     </article>
 {% empty %}
     <p>No hay publicaciones aún.</p>
